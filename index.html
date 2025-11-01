@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do You Love Me? 💞</title>
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #ffe6f2, #ffb6c1);
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      color: #d63384;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #ff69b4;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s;
+      width: 250px;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ff85c1;
+    }
+
+    #message {
+      margin-top: 35px;
+      font-size: 1.4em;
+      color: #c2185b;
+      animation: fadeIn 1s ease-in-out;
+      min-height: 50px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: 0;
+      color: #ff66b2;
+      font-size: 24px;
+      animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Do you love me? 💞</h1>
+  <div class="buttons">
+    <button onclick="showMessage('1')"> Yes! Of course 💖</button>
+    <button onclick="showMessage('2')"> Maybe a little 😚</button>
+    <button onclick="showMessage('3')"> I’m not sure yet 🤔</button>
+    <button onclick="showMessage('4')"> No... but I like you 😊</button>
+  </div>
+  <div id="message"></div>
+
+  <script>
+    function showMessage(answer) {
+      let msg = "";
+      switch(answer) {
+        case "1":
+          msg = "I knew it 💞 You’re my whole world, Htet! 💋";
+          break;
+        case "2":
+          msg = "Just a little? That’s enough for me to hold onto forever 💗";
+          break;
+        case "3":
+          msg = "Then let me show you what love truly feels like 💫";
+          break;
+        case "4":
+          msg = "That’s okay 💕 Sometimes liking is just the start of love 😘";
+          break;
+        default:
+          msg = "No matter what you feel — I’ll always choose you 🫶🏻";
+      }
+
+      document.getElementById("message").innerHTML = msg;
+      createHearts();
+    }
+
+    // Floating heart animation
+    function createHearts() {
+      for (let i = 0; i < 6; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
